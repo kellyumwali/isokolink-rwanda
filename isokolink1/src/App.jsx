@@ -4,19 +4,20 @@ import { Routes, Route } from "react-router";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
-// Existing pages
+// Main pages
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Marketplace from "./pages/Marketplace";
+
+// User dashboards
 import FarmerDashboard from "./pages/FarmerDashboard";
 import BuyerDashboard from "./pages/BuyerDashboard";
 import TransporterDashboard from "./pages/TransporterDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
-import AIAssistant from "./pages/AIAssistant";
 
-// New components
-import Translator from "./components/Translator";
+// Other features
+import AIAssistant from "./pages/AIAssistant";
 import CurrencyExchange from "./components/CurrencyExchange";
 import GroupSelling from "./components/GroupSelling";
 
@@ -27,15 +28,19 @@ function App() {
     <>
       <Navbar />
 
-      <main>
+      <main className="app-main">
         <Routes>
-          {/* Existing pages */}
+          {/* Home */}
           <Route path="/" element={<Home />} />
+
+          {/* Authentication */}
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+
+          {/* Marketplace */}
           <Route path="/marketplace" element={<Marketplace />} />
 
-          {/* Existing dashboards */}
+          {/* Dashboards */}
           <Route
             path="/farmer-dashboard"
             element={<FarmerDashboard />}
@@ -56,32 +61,33 @@ function App() {
             element={<AdminDashboard />}
           />
 
-          {/* Existing AI assistant */}
+          {/* AI Assistant */}
           <Route
             path="/ai-assistant"
             element={<AIAssistant />}
           />
 
-          {/* New IsokoLink features */}
-          <Route
-            path="/translator"
-            element={<Translator />}
-          />
-
-          <Route
-            path="/currency-exchange"
-            element={<CurrencyExchange />}
-          />
-
+          {/* Group Selling */}
           <Route
             path="/group-selling"
             element={<GroupSelling />}
           />
 
+          {/* Currency Exchange */}
+          <Route
+            path="/currency-exchange"
+            element={<CurrencyExchange />}
+          />
+
           {/* Unknown pages */}
           <Route
             path="*"
-            element={<h2 className="not-found">Page not found</h2>}
+            element={
+              <div className="not-found">
+                <h2>Page not found</h2>
+                <p>The page you are looking for does not exist.</p>
+              </div>
+            }
           />
         </Routes>
       </main>

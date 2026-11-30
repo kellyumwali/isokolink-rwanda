@@ -1,58 +1,169 @@
-import { Link } from "react-router";
-import { LayoutDashboard, Home, Store, LogOut } from "lucide-react";
+
+import { Link, NavLink, useNavigate } from "react-router";
+
+import {
+  Home,
+  Store,
+  LogOut,
+  Sprout,
+  Users,
+  ShoppingBasket,
+  Truck,
+  Menu,
+  X,
+  UserCircle
+} from "lucide-react";
+
+import { useState } from "react";
 
 function DashboardLayout({ title, subtitle, children }) {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const navigate = useNavigate();
+
+  const closeSidebar = () => setSidebarOpen(false);
+
+  const handleLogout = () => {
+    closeSidebar();
+    navigate("/login");
+  };
+
+  const dashboardLinks = [
+    {
+      name: "Farmer Dashboard",
+      path: "/farmer-dashboard",
+      icon: <Sprout size={19} />
+    },
+    {
+      name: "Buyer Dashboard",
+      path: "/buyer-dashboard",
+      icon: <ShoppingBasket size={19} />
+    },
+    {
+      name: "Transporter Dashboard",
+      path: "/transporter-dashboard",
+      icon: <Truck size={19} />
+    },
+    {
+      name: "Admin Dashboard",
+      path: "/admin-dashboard",
+      icon: <Users size={19} />
+    }
+  ];
+
   return (
     <section className="dashboard-page">
-      <aside className="dashboard-sidebar">
-        <Link to="/" className="dashboard-logo">
-          🌱 IsokoLink
+
+      {/* MOBILE HEADER */}
+      <header className="mobile-dashboard-header">
+
+        <Link to="/" className="dashboard-logo" onClick={closeSidebar}>
+          <Sprout size={25} />
+          IsokoLink
         </Link>
 
-        <p className="sidebar-label">MENU</p>
+        <button
+          className="sidebar-toggle"
+          onClick={() => setSidebarOpen(!sidebarOpen)}
+          aria-label="Toggle dashboard menu"
+          aria-expanded={sidebarOpen}
+        >
+          {sidebarOpen ? <X size={25} /> : <Menu size={25} />}
+        </button>
 
-        <Link to="/" className="sidebar-link">
-          <Home size={19} /> Home
+      </header>
+
+      {/* SIDEBAR */}
+      <aside className={`dashboard-sidebar ${sidebarOpen ? "sidebar-open" : ""}`}>
+
+        <Link
+          to="/"
+          className="dashboard-logo"
+          onClick={closeSidebar}
+        >
+          <Sprout size={28} />
+          <span>IsokoLink <b>Rwanda</b></span>
         </Link>
 
-        <Link to="/marketplace" className="sidebar-link">
-          <Store size={19} /> Marketplace
-        </Link>
+        <p className="sidebar-label">MAIN MENU</p>
 
-        <Link to="/farmer-dashboard" className="sidebar-link">
-          <LayoutDashboard size={19} /> Farmer Dashboard
-        </Link>
+        <NavLink
+          to="/"
+          className="sidebar-link"
+          onClick={closeSidebar}
+        >
+          <Home size={19} />
+          Home
+        </NavLink>
 
-        <Link to="/buyer-dashboard" className="sidebar-link">
-          <LayoutDashboard size={19} /> Buyer Dashboard
-        </Link>
+        <NavLink
+          to="/marketplace"
+          className="sidebar-link"
+          onClick={closeSidebar}
+        >
+          <Store size={19} />
+          Marketplace
+        </NavLink>
 
-        <Link to="/transporter-dashboard" className="sidebar-link">
-          <LayoutDashboard size={19} /> Transporter Dashboard
-        </Link>
+        <p className="sidebar-label">DASHBOARDS</p>
 
-        <Link to="/admin-dashboard" className="sidebar-link">
-          <LayoutDashboard size={19} /> Admin Dashboard
-        </Link>
+        {dashboardLinks.map((item) => (
+          <NavLink
+            key={item.path}
+            to={item.path}
+            className="sidebar-link"
+            onClick={closeSidebar}
+          >
+            {item.icon}
+            {item.name}
+          </NavLink>
+        ))}
 
-        <Link to="/login" className="sidebar-link logout-link">
-          <LogOut size={19} /> Logout
-        </Link>
+        <div className="sidebar-bottom">
+
+          <div className="sidebar-user">
+            <UserCircle size={25} />
+            <div>
+              <strong>IsokoLink User</strong>
+              <small>Welcome back</small>
+            </div>
+          </div>
+
+          <button
+            className="sidebar-link logout-link"
+            onClick={handleLogout}
+          >
+            <LogOut size={19} />
+            Logout
+          </button>
+
+        </div>
+
       </aside>
 
-      <div className="dashboard-main">
+      {/* MAIN CONTENT */}
+      <main className="dashboard-main">
+
         <header className="dashboard-header">
+
           <div>
             <h1>{title}</h1>
             <p>{subtitle}</p>
           </div>
-          <span className="dashboard-profile">🌱 IsokoLink User</span>
+
+          <div className="dashboard-profile">
+            <UserCircle size={25} />
+            <span>IsokoLink User</span>
+          </div>
+
         </header>
 
         <div className="dashboard-content">
           {children}
         </div>
-      </div>
+
+      </main>
+
     </section>
   );
 }
